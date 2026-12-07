@@ -310,8 +310,15 @@ struct ssv_legacy_rc_ops {
 			 struct ieee80211_tx_rate_control *txrc);
 	void (*add_sta_debugfs)(void *priv, void *priv_sta,
 				struct dentry *dir);
+	/* preenchido com CONFIG_MAC80211_DEBUGFS; o mac80211 atual nao tem o
+	 * gancho (debugfs da estacao some junto com ela), entao nao e usado */
+	void (*remove_sta_debugfs)(void *priv, void *priv_sta);
 };
 int ssv_rate_control_register(const struct ssv_legacy_rc_ops *ops);
+/* 6.12: no_llseek saiu (o padrao sem .llseek ja recusa seek) */
+#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 12, 0) && !defined(no_llseek)
+#define no_llseek noop_llseek
+#endif
 void ssv_rate_control_unregister(const struct ssv_legacy_rc_ops *ops);
 
 /* ---- mac80211: callbacks com a assinatura que o driver conhece ---- */
