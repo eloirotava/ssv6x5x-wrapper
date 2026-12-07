@@ -23,4 +23,4 @@ static void __exit ssv_wrapper_exit(void)
 module_init(ssv_wrapper_init);
 module_exit(ssv_wrapper_exit);
 MODULE_LICENSE("Dual BSD/GPL");
-MODULE_DESCRIPTION("SSV6x5x (driver Icomm original) com camada de compatibilidade");
+MODULE_DESCRIPTION("SSV6x5x (original iComm driver) with a compatibility layer");
